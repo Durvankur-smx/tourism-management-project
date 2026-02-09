@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dashboard - TravelWorld</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    integrity="sha512-..." crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" />
+
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8f9fa;
+  }
+
+  nav.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+  }
+
+  .hero-carousel {
+    height: 420px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+  }
+
+  .hero-carousel .carousel-item {
+    height: 420px;
+    position: relative;
+  }
+
+  .hero-carousel .carousel-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .carousel-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.3) 100%);
+    z-index: 1;
+  }
+
+  .hero-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    z-index: 2;
+    max-width: 720px;
+    padding: 0 20px;
+  }
+
+  .hero-content h1 {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    margin-bottom: 1rem;
+  }
+
+  .hero-content p {
+    font-size: 1.25rem;
+    color: white;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+    margin-bottom: 2rem;
+  }
+
+  .btn-primary {
+    background-color: #0d6efd;
+    border: none;
+    padding: 12px 32px;
+    font-size: 1.25rem;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(13, 110, 253, 0.3);
+  }
+
+  .btn-primary:hover {
+    background-color: #0b5ed7;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(13, 110, 253, 0.4);
+  }
+
+  .carousel-control-prev,
+  .carousel-control-next {
+    width: 5%;
+    z-index: 3;
+  }
+
+  .carousel-control-prev-icon,
+  .carousel-control-next-icon {
+    background-color: rgba(0,0,0,0.5);
+    border-radius: 50%;
+    padding: 20px;
+  }
+
+  .carousel-indicators {
+    z-index: 3;
+  }
+
+  .carousel-indicators button {
+    background-color: rgba(255,255,255,0.5);
+    border: 2px solid white;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin: 0 5px;
+  }
+
+  .carousel-indicators button.active {
+    background-color: white;
+  }
+
+  .search-bar {
+    max-width: 600px;
+    margin: 0 auto 50px auto;
+  }
+
+  .card {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    border-radius: 15px;
+  }
+
+  .card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0.75rem 1.5rem rgba(13, 110, 253, 0.25);
+  }
+
+  .card .card-body {
+    padding: 2rem;
+  }
+
+  footer {
+    background-color: #212529;
+  }
+
+  @media (max-width: 576px) {
+    .hero-carousel,
+    .hero-carousel .carousel-item {
+      height: 300px;
+    }
+    .hero-content h1 {
+      font-size: 1.75rem;
+    }
+    .hero-content p {
+      font-size: 1rem;
+    }
+    .btn-primary {
+      font-size: 1rem;
+      padding: 10px 24px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .card .card-body {
+      padding: 1.5rem;
+    }
+  }
+
+  @media (min-width: 1200px) {
+    .hero-carousel,
+    .hero-carousel .carousel-item {
+      height: 480px;
+    }
+    .hero-content h1 {
+      font-size: 3.5rem;
+    }
+    .hero-content p {
+      font-size: 1.5rem;
+    }
+  }
+
+  .social-proof {
+    background-color: white;
+    padding: 30px 20px;
+    border-radius: 12px;
+    box-shadow: 0 0.5rem 1rem rgb(0 0 0 / 0.1);
+    max-width: 800px;
+    margin: 40px auto 80px auto;
+    text-align: center;
+  }
+
+  .social-proof h4 {
+    margin-bottom: 15px;
+    font-weight: 600;
+    color: #0d6efd;
+  }
+
+  .testimonial {
+    font-style: italic;
+    color: #555;
+  }
+</style>
+
+</head>
+
+<body class="bg-light d-flex flex-column min-vh-100">
+
+ 
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#">🌍 TravelWorld</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+        aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNavbar">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="booking.html">Book</a></li>
+          <li class="nav-item"><a class="nav-link" href="destinations.html">Destinations</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="profile.html" title="Profile"><i class="fas fa-user"></i></a>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="register.html" title="Register"><i
+                class="fas fa-user-plus"></i></a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  
+<section class="hero-carousel" data-aos="fade-in" data-aos-duration="1200">
+  <div id="heroCarousel" class="carousel slide h-100" data-bs-ride="carousel" data-bs-interval="4000">
+    
+    <div class="carousel-indicators">
+      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="3" aria-label="Slide 4"></button>
+      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="4" aria-label="Slide 5"></button>
+      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="5" aria-label="Slide 6"></button>
+      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="6" aria-label="Slide 7"></button>
+    </div>
+
+    <div class="carousel-inner h-100">
+      
+      <div class="carousel-item active">
+        <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1950&q=80" alt="Tropical Beach Paradise" class="d-block">
+        <div class="carousel-overlay"></div>
+        <div class="hero-content">
+          <h1>Discover Your Next Adventure</h1>
+          <p>Explore the world's most enchanting destinations with TravelWorld.</p>
+          <a href="booking.html" class="btn btn-primary">Book Your Trip Now</a>
+        </div>
+      </div>
+
+      <div class="carousel-item">
+        <img src="https://images.unsplash.com/photo-1519125323398-675f0ddb6308?auto=format&fit=crop&w=1950&q=80" alt="Mountain Lake Village" class="d-block">
+        <div class="carousel-overlay"></div>
+        <div class="hero-content">
+          <h1>Alpine Adventures Await</h1>
+          <p>Experience charming villages nestled in majestic mountains.</p>
+          <a href="destinations.html" class="btn btn-primary">Explore Destinations</a>
+        </div>
+      </div>
+
+      <div class="carousel-item">
+        <img src="https://images.unsplash.com/photo-1465101178521-c1a9136a1125?auto=format&fit=crop&w=1950&q=80" alt="Ancient Temple Architecture" class="d-block">
+        <div class="carousel-overlay"></div>
+        <div class="hero-content">
+          <h1>Ancient Wonders</h1>
+          <p>Explore rich cultural heritage and stunning architecture.</p>
+          <a href="destinations.html" class="btn btn-primary">Discover History</a>
+        </div>
+      </div>
+
+      <!-- Slide 4: Forest Waterfall -->
+      <div class="carousel-item">
+        <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1950&q=80" alt="Forest Waterfall" class="d-block">
+        <div class="carousel-overlay"></div>
+        <div class="hero-content">
+          <h1>Nature's Serenity</h1>
+          <p>Find peace in pristine forests and cascading waterfalls.</p>
+          <a href="booking.html" class="btn btn-primary">Plan Your Escape</a>
+        </div>
+      </div>
+
+      <!-- Slide 5: City Skyline -->
+      <div class="carousel-item">
+        <img src="https://images.unsplash.com/photo-1480714378408-67cf0d13bc1f?auto=format&fit=crop&w=1950&q=80" alt="City Skyline Night" class="d-block">
+        <div class="carousel-overlay"></div>
+        <div class="hero-content">
+          <h1>Urban Adventures</h1>
+          <p>Experience vibrant cities that never sleep.</p>
+          <a href="destinations.html" class="btn btn-primary">City Breaks</a>
+        </div>
+      </div>
+
+      <!-- Slide 6: Desert Landscape -->
+      <div class="carousel-item">
+        <img src="https://images.unsplash.com/photo-1439066615861-d1af74d74000?auto=format&fit=crop&w=1950&q=80" alt="Desert Adventure" class="d-block">
+        <div class="carousel-overlay"></div>
+        <div class="hero-content">
+          <h1>Desert Adventures</h1>
+          <p>Journey through endless golden landscapes.</p>
+          <a href="destinations.html" class="btn btn-primary">Desert Tours</a>
+        </div>
+      </div>
+
+      <!-- Slide 7: Ocean Sunset -->
+      <div class="carousel-item">
+        <img src="https://images.unsplash.com/photo-1418065460487-3956c3043632?auto=format&fit=crop&w=1950&q=80" alt="Ocean Sunset" class="d-block">
+        <div class="carousel-overlay"></div>
+        <div class="hero-content">
+          <h1>Sunset Paradise</h1>
+          <p>Watch the sun set over crystal-clear waters.</p>
+          <a href="booking.html" class="btn btn-primary">Beach Getaways</a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Carousel Controls -->
+    <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Previous</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Next</span>
+    </button>
+  </div>
+</section>
+
+
+    <!-- Carousel Controls -->
+    <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev" aria-label="Previous">
+      <span class="carousel-control-prev-icon"></span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next" aria-label="Next">
+      <span class="carousel-control-next-icon"></span>
+    </button>
+  </div>
+</section>
+
+
+  <main class="container flex-grow-1 py-5">
+    
+    <div class="mb-5 search-bar" data-aos="fade-up" data-aos-duration="1000">
+      <div class="input-group input-group-lg rounded-pill shadow-sm">
+        <input type="text" class="form-control rounded-pill" placeholder="Search destinations, activities..."
+          aria-label="Search destinations" />
+        <button class="btn btn-primary rounded-pill ms-2" type="button"><i class="fas fa-search"></i></button>
+      </div>
+    </div>
+
+
+    <div class="row g-4">
+      <div class="col-12 col-sm-6 col-lg-4" data-aos="zoom-in" data-aos-duration="800">
+        <div class="card h-100 border-0 shadow-sm">
+          <div class="card-body text-center">
+            <div class="mb-3"><i class="fas fa-map-marked-alt fa-2x text-primary"></i></div>
+            <h5 class="card-title">Popular Destinations</h5>
+            <p class="card-text text-muted">Explore our most booked places across the world!</p>
+            <a href="destinations.html" class="stretched-link text-decoration-none fw-semibold text-primary">View All</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-sm-6 col-lg-4" data-aos="zoom-in" data-aos-delay="100" data-aos-duration="800">
+        <div class="card h-100 border-0 shadow-sm">
+          <div class="card-body text-center">
+            <div class="mb-3"><i class="fas fa-calendar-alt fa-2x text-primary"></i></div>
+            <h5 class="card-title">Book Your Trip</h5>
+            <p class="card-text text-muted">Ready for a new adventure? Start booking now!</p>
+            <a href="booking.html" class="stretched-link text-decoration-none fw-semibold text-primary">Book Now</a>
+          </div>
+        </div>
+      </div>
+
+      
+
+      <div class="col-12 col-sm-6 col-lg-4" data-aos="zoom-in" data-aos-delay="300" data-aos-duration="800">
+        <div class="card h-100 border-0 shadow-sm">
+          <div class="card-body text-center">
+            <div class="mb-3"><i class="fas fa-user-plus fa-2x text-primary"></i></div>
+            <h5 class="card-title">Register</h5>
+            <p class="card-text text-muted">Create a new account to start your journey with us.</p>
+            <a href="register.html" class="stretched-link text-decoration-none fw-semibold text-primary">Register Now</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    
+    <!-- Testimonials Carousel (replace previous .social-proof section) -->
+<section class="social-proof" data-aos="fade-up" data-aos-duration="1000">
+  <div id="testimonialCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="4000">
+    <!-- Indicators -->
+    <div class="carousel-indicators">
+      <button type="button" data-bs-target="#testimonialCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+      <button type="button" data-bs-target="#testimonialCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+      <button type="button" data-bs-target="#testimonialCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+    </div>
+
+    <div class="carousel-inner text-center">
+      <div class="carousel-item active">
+        <h4 class="mb-3">What Our Travelers Say</h4>
+        <p class="testimonial">"TravelWorld made our vacation unforgettable! The booking process was easy and the destinations were amazing."</p>
+        <p class="testimonial mb-0">- Sarah W.</p>
+      </div>
+
+      <div class="carousel-item">
+        <h4 class="mb-3">What Our Travelers Say</h4>
+        <p class="testimonial">"Amazing customer service and attention to detail. We felt safe and well taken care of every step of the way."</p>
+        <p class="testimonial mb-0">- Raj P.</p>
+      </div>
+
+      <div class="carousel-item">
+        <h4 class="mb-3">What Our Travelers Say</h4>
+        <p class="testimonial">"Great deals and beautiful curated itineraries — 10/10 would book again!"</p>
+        <p class="testimonial mb-0">- Emily R.</p>
+      </div>
+    </div>
+
+    <!-- Controls -->
+    <button class="carousel-control-prev" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="prev" aria-label="Previous testimonial">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="next" aria-label="Next testimonial">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    </button>
+  </div>
+</section>
+  </main>
+
+  
+  <footer class="text-white text-center py-3 mt-auto">
+    <div class="container">
+      <p class="mb-1">&copy; 2025 TravelWorld. All rights reserved.</p>
+      <div class="d-flex justify-content-center gap-3">
+        <a href="#" class="text-white" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+        <a href="#" class="text-white" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" class="text-white" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    AOS.init({
+      once: true
+    });
+  </script>
+</body>
+
+</html>
